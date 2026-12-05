@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-from .config import TRAINING_CONFIG, TrainingConfig
+from config import TRAINING_CONFIG, TrainingConfig
 
 
 def _create_training_manifest(config: TrainingConfig, output_path: Path) -> None:
@@ -53,6 +53,13 @@ def main() -> None:
         model.train(
             data=str(dataset_path),
             epochs=TRAINING_CONFIG.epochs,
+            imgsz=TRAINING_CONFIG.imgsz,
+            rect=TRAINING_CONFIG.rect,
+            optimizer=TRAINING_CONFIG.optimizer,
+            mosaic=TRAINING_CONFIG.mosaic,
+            scale=TRAINING_CONFIG.scale,
+            fliplr=TRAINING_CONFIG.fliplr,
+            close_mosaic=TRAINING_CONFIG.close_mosaic,
             seed=TRAINING_CONFIG.seed,
         )
     finally:

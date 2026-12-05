@@ -11,3 +11,9 @@ wheels/
 
 # Images
 *.png
+*.jpg
+*.jpeg
+
+# Videos
+*.mp4
+*.avi

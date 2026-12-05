@@ -9,12 +9,30 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 class TrainingConfig:
     model_path: Path = PROJECT_ROOT / "model/yolo26n.pt"
     dataset_path: Path = PROJECT_ROOT / "model/cs2-gameplay-images.ndjson"
-    epochs: int = 100
-    train_fraction: float = 0.8
-    validation_fraction: float = 0.2
-    seed: int = 42
+    epochs: int = 40
+    imgsz: int = 1280
+    rect: bool = True
+    optimizer: str = "auto"
+    mosaic: float = 1.0
+    scale: float = 0.5
+    fliplr: float = 0.5
+    close_mosaic: int = 10
+    train_fraction: float = 0.90
+    validation_fraction: float = 0.10
+    seed: int = 123
+    validation_imgsz: int = 1280
+    validation_batch: int = 16
+    validation_quantize: int | None = 16
+    save_validation_images: bool = True
+    save_validation_videos: bool = True
 
     def __post_init__(self) -> None:
+        if self.imgsz <= 0:
+            raise ValueError("imgsz must be greater than 0")
+        if self.validation_imgsz <= 0:
+            raise ValueError("validation_imgsz must be greater than 0")
+        if self.validation_batch <= 0:
+            raise ValueError("validation_batch must be greater than 0")
         if not 0 < self.train_fraction <= 1:
             raise ValueError("train_fraction must be greater than 0 and at most 1")
         if not 0 < self.validation_fraction <= 1:
