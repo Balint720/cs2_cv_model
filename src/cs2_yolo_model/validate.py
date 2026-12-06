@@ -3,10 +3,10 @@ from ultralytics.engine.results import Results
 from config import PROJECT_ROOT, TRAINING_CONFIG
 
 
-def validate_img() -> None:
-    model = YOLO(str(PROJECT_ROOT / "runs/detect/train-3/weights/best.pt"))
+def validate_img(path: str) -> None:
+    model = YOLO(str(PROJECT_ROOT / "runs/detect/train-10/weights/best.pt"))
     results = model.predict(
-        source=str(PROJECT_ROOT / "training/images/mirage"),
+        source=path,
         save=TRAINING_CONFIG.save_validation_images,
         imgsz=TRAINING_CONFIG.validation_imgsz,
         batch=TRAINING_CONFIG.validation_batch,
@@ -16,10 +16,10 @@ def validate_img() -> None:
     )
 
 
-def validate_video() -> None:
-    model = YOLO(str(PROJECT_ROOT / "runs/detect/train-3/weights/best.pt"))
+def validate_video(path: str) -> None:
+    model = YOLO(str(PROJECT_ROOT / "runs/detect/train-10/weights/best.pt"))
     results = model.predict(
-        source=str(PROJECT_ROOT / "training/videos/cache.mp4"),
+        source=path,
         save=TRAINING_CONFIG.save_validation_videos,
         imgsz=TRAINING_CONFIG.validation_imgsz,
         batch=1,
@@ -27,7 +27,7 @@ def validate_video() -> None:
         quantize=TRAINING_CONFIG.validation_quantize,
         project=str(PROJECT_ROOT / "runs/inspect-video"),
         name="video-run",
-        conf=0.4
+        conf=0.55
     )
 
     for frame_number, result in enumerate(results, start=1):
@@ -44,5 +44,6 @@ def validate_video() -> None:
 
 
 if __name__ == "__main__":
-    # validate_img()
-    validate_video()
+    validate_img(str(PROJECT_ROOT / "training/images/mirage"))
+    validate_img(str(PROJECT_ROOT / "training/images/inferno"))
+    validate_video(str(PROJECT_ROOT / "training/videos"))
